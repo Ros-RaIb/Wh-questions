@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  PÁGINA EDUCATIVA INTERACTIVA
+  Tema: Wh- Question Words + Preposiciones de tiempo (in / on / at)
+  Vocabulario: lugares de la comunidad, días, meses, años y horas
+  Nivel: Primer semestre de bachillerato (15-16 años) | Inglés básico
+  Archivo único, autocontenido, sin librerías externas.
+  Compatible con GitHub Pages: copia, sube y abre index.html
+  ============================================================
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ask the World! 🌍 Wh- Questions & Time</title>
+
+  <!-- Tipografías (se cargan desde Google Fonts; si no hay internet, usa fuentes del sistema) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===========================================================
+       1. VARIABLES DE COLOR (paleta solicitada)
+       =========================================================== */
+    :root {
+      --azul:      #2563EB;
+      --azul-claro:#3B82F6;
+      --verde:     #16A34A;
+      --verde-claro:#22C55E;
+      --amarillo:  #FDE68A;   /* amarillo suave */
+      --amarillo-fuerte:#FACC15;
+      --naranja:   #F97316;   /* detalle */
+      --morado:    #7C3AED;   /* detalle */
+      --blanco:    #FFFFFF;
+      --gris-fondo:#F4F7FB;
+      --texto:     #1E293B;
+      --texto-suave:#475569;
+      --sombra:    0 8px 24px rgba(30, 41, 59, 0.10);
+      --radio:     18px;
+      --display: 'Fredoka', 'Trebuchet MS', sans-serif;
+      --body: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+    }
+
+    /* ===========================================================
+       2. ESTILOS BASE
+       =========================================================== */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--body);
+      color: var(--texto);
+      background: var(--gris-fondo);
+      line-height: 1.6;
+    }
+    h1, h2, h3 { font-family: var(--display); line-height: 1.2; margin: 0 0 .4em; }
+    p { margin: 0 0 1em; }
+    a { color: var(--azul); }
+
+    .contenedor { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    .seccion { padding: 56px 0; }
+    .seccion h2 {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      text-align: center;
+      color: var(--azul);
+    }
+    .subtitulo {
+      text-align: center; color: var(--texto-suave);
+      max-width: 640px; margin: 0 auto 36px; font-size: 1.05rem;
+    }
+
+    /* ===========================================================
+       3. BARRA DE NAVEGACIÓN
+       =========================================================== */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid #E2E8F0;
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px; padding: 10px 20px; max-width: 1080px; margin: 0 auto;
+    }
+    .nav-logo { font-family: var(--display); font-weight: 700; color: var(--azul); font-size: 1.15rem; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 4px; list-style: none; margin: 0; padding: 0; }
+    .nav-links a {
+      text-decoration: none; color: var(--texto-suave); font-weight: 700;
+      padding: 6px 12px; border-radius: 999px; font-size: .92rem; transition: .2s;
+    }
+    .nav-links a:hover { background: var(--amarillo); color: var(--texto); }
+
+    /* ===========================================================
+       4. HERO (encabezado principal)
+       =========================================================== */
+    .hero {
+      background: linear-gradient(135deg, var(--azul) 0%, var(--morado) 100%);
+      color: #fff; text-align: center; padding: 70px 20px 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); color: #fff; }
+    .hero .lema { font-size: 1.25rem; max-width: 620px; margin: 0 auto 8px; opacity: .95; }
+    .hero .palabras {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px;
+    }
+    .hero .palabras span {
+      background: rgba(255,255,255,0.15); border: 1.5px solid rgba(255,255,255,0.5);
+      padding: 7px 16px; border-radius: 999px; font-family: var(--display);
+      font-weight: 600; animation: flotar 3s ease-in-out infinite;
+    }
+    .hero .palabras span:nth-child(even) { animation-delay: .5s; }
+    @keyframes flotar { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    .hero .btn-empezar {
+      display: inline-block; margin-top: 30px; background: var(--amarillo-fuerte);
+      color: var(--texto); font-family: var(--display); font-weight: 700;
+      text-decoration: none; padding: 14px 30px; border-radius: 999px;
+      box-shadow: 0 6px 0 #C99A00; transition: .15s;
+    }
+    .hero .btn-empezar:hover { transform: translateY(2px); box-shadow: 0 4px 0 #C99A00; }
+
+    /* ===========================================================
+       5. INTRODUCCIÓN MOTIVADORA
+       =========================================================== */
+    .intro-card {
+      background: var(--blanco); border-radius: var(--radio); box-shadow: var(--sombra);
+      padding: 30px; border-left: 8px solid var(--naranja); max-width: 760px; margin: 0 auto;
+    }
+    .intro-card h2 { text-align: left; color: var(--naranja); }
+
+    /* ===========================================================
+       6. TARJETAS DE WH- WORDS (con volteo / flip)
+       =========================================================== */
+    .grid-wh {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px;
+    }
+    .flip { perspective: 1000px; height: 215px; cursor: pointer; }
+    .flip-inner {
+      position: relative; width: 100%; height: 100%; transition: transform .6s;
+      transform-style: preserve-3d;
+    }
+    .flip.activa .flip-inner { transform: rotateY(180deg); }
+    .flip-front, .flip-back {
+      position: absolute; inset: 0; backface-visibility: hidden;
+      border-radius: var(--radio); padding: 20px; box-shadow: var(--sombra);
+      display: flex; flex-direction: column;
+    }
+    .flip-front { background: var(--blanco); align-items: center; justify-content: center; text-align: center; }
+    .flip-front .palabra-wh { font-family: var(--display); font-size: 2rem; font-weight: 700; }
+    .flip-front .traduccion { color: var(--texto-suave); font-weight: 700; }
+    .flip-front .pista { font-size: .8rem; color: #94A3B8; margin-top: 10px; }
+    .flip-back {
+      background: linear-gradient(160deg, var(--azul-claro), var(--azul));
+      color: #fff; transform: rotateY(180deg); overflow-y: auto;
+    }
+    .flip-back strong { display: block; font-family: var(--display); margin-bottom: 4px; }
+    .flip-back .uso { font-size: .9rem; opacity: .95; margin-bottom: 8px; }
+    .flip-back .ejemplo { font-size: .9rem; background: rgba(255,255,255,.15); border-radius: 10px; padding: 6px 10px; margin-bottom: 6px; }
+    .flip-back .ejemplo em { display: block; font-size: .8rem; opacity: .85; font-style: normal; }
+    /* Cada palabra recibe un color distinto en el borde superior */
+    .c-what  { border-top: 6px solid var(--azul); }
+    .c-where { border-top: 6px solid var(--verde); }
+    .c-when  { border-top: 6px solid var(--naranja); }
+    .c-who   { border-top: 6px solid var(--morado); }
+    .c-why   { border-top: 6px solid #DB2777; }
+    .c-how   { border-top: 6px solid #0891B2; }
+    .c-which { border-top: 6px solid var(--amarillo-fuerte); }
+    .c-whose { border-top: 6px solid #65A30D; }
+
+    /* ===========================================================
+       7. ESTRUCTURA DE LA PREGUNTA (bloques de colores)
+       =========================================================== */
+    .estructura {
+      background: var(--blanco); border-radius: var(--radio); box-shadow: var(--sombra);
+      padding: 28px; max-width: 860px; margin: 0 auto;
+    }
+    .bloques { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 18px 0; }
+    .bloque {
+      padding: 10px 14px; border-radius: 12px; color: #fff; font-weight: 800; text-align: center;
+      font-family: var(--display); min-width: 90px;
+    }
+    .bloque small { display: block; font-weight: 600; font-size: .7rem; opacity: .9; }
+    .b1 { background: var(--azul); }
+    .b2 { background: var(--verde); }
+    .b3 { background: var(--naranja); }
+    .b4 { background: var(--morado); }
+    .b5 { background: #0891B2; }
+    .flecha { align-self: center; font-size: 1.4rem; color: #CBD5E1; }
+    .ejemplo-estructura {
+      text-align: center; font-size: 1.25rem; font-family: var(--display);
+      background: var(--amarillo); border-radius: 12px; padding: 12px; margin-top: 10px;
+    }
+
+    /* ===========================================================
+       8. PREPOSICIONES DE TIEMPO (in / on / at)
+       =========================================================== */
+    .grid-prep { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .prep-card { border-radius: var(--radio); box-shadow: var(--sombra); padding: 24px; color: #fff; }
+    .prep-in { background: linear-gradient(160deg, var(--azul-claro), var(--azul)); }
+    .prep-on { background: linear-gradient(160deg, var(--verde-claro), var(--verde)); }
+    .prep-at { background: linear-gradient(160deg, #FB923C, var(--naranja)); }
+    .prep-card h3 { font-size: 2rem; color: #fff; }
+    .prep-card ul { padding-left: 18px; margin: 0; }
+    .prep-card li { margin-bottom: 6px; }
+    .prep-card .tag { background: rgba(255,255,255,.2); padding: 2px 8px; border-radius: 8px; font-weight: 700; }
+
+    .conexion-when {
+      background: var(--blanco); border: 2px dashed var(--naranja);
+      border-radius: var(--radio); padding: 24px; margin-top: 26px; text-align: center;
+    }
+    .conexion-when h3 { color: var(--naranja); }
+    .conexion-when .par { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
+    .conexion-when .par span {
+      background: var(--gris-fondo); border-radius: 10px; padding: 8px 14px; font-weight: 700;
+    }
+
+    /* ===========================================================
+       9. VOCABULARIO (lugares, días, meses, horas)
+       =========================================================== */
+    .vocab-grupo { margin-bottom: 30px; }
+    .vocab-grupo h3 { color: var(--morado); text-align: center; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .chip {
+      background: var(--blanco); border-radius: 14px; box-shadow: var(--sombra);
+      padding: 12px 16px; text-align: center; min-width: 110px; cursor: default; transition: .2s;
+    }
+    .chip:hover { transform: translateY(-4px); }
+    .chip .emoji { font-size: 1.6rem; display: block; }
+    .chip .en { font-weight: 800; color: var(--azul); }
+    .chip .es { font-size: .82rem; color: var(--texto-suave); display: block; }
+    .chip .listen {
+      margin-top: 6px; border: none; background: var(--amarillo); border-radius: 8px;
+      cursor: pointer; padding: 3px 10px; font-weight: 700; font-size: .8rem;
+    }
+    .chip .listen:hover { background: var(--amarillo-fuerte); }
+    .fila-simple { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .fila-simple span {
+      background: var(--blanco); box-shadow: var(--sombra); border-radius: 10px;
+      padding: 8px 14px; font-weight: 700;
+    }
+    .fila-simple span small { display: block; font-weight: 600; color: var(--texto-suave); font-size: .72rem; }
+
+    /* ===========================================================
+       10. EJEMPLOS CONTEXTUALIZADOS
+       =========================================================== */
+    .ejemplos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap: 16px; }
+    .ejemplo-card {
+      background: var(--blanco); border-radius: var(--radio); box-shadow: var(--sombra);
+      padding: 18px; border-left: 6px solid var(--verde);
+    }
+    .ejemplo-card .q { font-weight: 800; color: var(--azul); font-size: 1.05rem; }
+    .ejemplo-card .q-es { color: var(--texto-suave); font-size: .85rem; margin-bottom: 8px; }
+    .ejemplo-card .a { font-size: .92rem; }
+
+    /* ===========================================================
+       11. EJERCICIOS INTERACTIVOS
+       =========================================================== */
+    .ejercicio {
+      background: var(--blanco); border-radius: var(--radio); box-shadow: var(--sombra);
+      padding: 26px; margin-bottom: 24px;
+    }
+    .ejercicio h3 { color: var(--azul); display: flex; align-items: center; gap: 8px; }
+    .item-q { margin: 14px 0; font-weight: 700; }
+    .opciones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .op-btn, .btn {
+      font-family: var(--body); font-weight: 800; cursor: pointer; border: 2px solid var(--azul);
+      background: var(--blanco); color: var(--azul); padding: 8px 16px; border-radius: 10px; transition: .15s;
+    }
+    .op-btn:hover, .btn:hover { background: var(--azul); color: #fff; }
+    .op-btn.correcta { background: var(--verde); border-color: var(--verde); color: #fff; }
+    .op-btn.incorrecta { background: #EF4444; border-color: #EF4444; color: #fff; }
+    .op-btn:disabled { cursor: default; opacity: .9; }
+    .input-resp {
+      font-family: var(--body); font-weight: 700; padding: 8px 12px; border-radius: 10px;
+      border: 2px solid #CBD5E1; width: 150px; font-size: 1rem;
+    }
+    .input-resp:focus { outline: none; border-color: var(--azul); }
+    .feedback { margin-top: 10px; font-weight: 800; min-height: 22px; }
+    .feedback.ok { color: var(--verde); }
+    .feedback.no { color: #EF4444; }
+
+    /* Relacionar (matching) */
+    .match-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .match-col h4 { text-align: center; margin: 0 0 8px; color: var(--texto-suave); }
+    .match-item {
+      background: var(--gris-fondo); border: 2px solid transparent; border-radius: 10px;
+      padding: 10px 12px; margin-bottom: 8px; cursor: pointer; font-weight: 700; transition: .15s;
+    }
+    .match-item:hover { border-color: var(--azul); }
+    .match-item.sel { border-color: var(--naranja); background: var(--amarillo); }
+    .match-item.done { background: var(--verde); color: #fff; cursor: default; border-color: var(--verde); }
+
+    /* Ordenar palabras */
+    .palabras-banco, .palabras-linea {
+      display: flex; flex-wrap: wrap; gap: 8px; min-height: 50px;
+      padding: 10px; border-radius: 12px; margin: 10px 0;
+    }
+    .palabras-linea { background: var(--amarillo); border: 2px dashed var(--amarillo-fuerte); }
+    .palabras-banco { background: var(--gris-fondo); }
+    .palabra-token {
+      background: var(--azul); color: #fff; padding: 7px 14px; border-radius: 10px;
+      font-weight: 800; cursor: pointer; user-select: none;
+    }
+    .palabra-token:hover { background: var(--morado); }
+
+    /* Quiz final */
+    .quiz-q { margin-bottom: 18px; }
+    .barra-progreso { height: 14px; background: #E2E8F0; border-radius: 999px; overflow: hidden; margin: 10px 0 4px; }
+    .barra-progreso > div { height: 100%; width: 0; background: linear-gradient(90deg, var(--verde), var(--verde-claro)); transition: width .4s; }
+    .resultado-quiz {
+      text-align: center; font-family: var(--display); font-size: 1.3rem;
+      background: var(--amarillo); border-radius: 12px; padding: 16px; margin-top: 12px; display: none;
+    }
+
+    /* ===========================================================
+       12. SECCIÓN DESPLEGABLE (recursos)
+       =========================================================== */
+    .desplegable { background: var(--blanco); border-radius: 14px; box-shadow: var(--sombra); margin-bottom: 12px; overflow: hidden; }
+    .desplegable summary {
+      cursor: pointer; padding: 16px 20px; font-family: var(--display); font-weight: 600;
+      font-size: 1.05rem; color: var(--azul); list-style: none;
+    }
+    .desplegable summary::-webkit-details-marker { display: none; }
+    .desplegable summary::after { content: '＋'; float: right; color: var(--naranja); }
+    .desplegable[open] summary::after { content: '－'; }
+    .desplegable .cuerpo { padding: 0 20px 18px; }
+    .recurso { display: block; padding: 8px 0; border-top: 1px solid #EEF2F7; font-weight: 700; }
+    .recurso small { display: block; font-weight: 600; color: var(--texto-suave); }
+
+    /* ===========================================================
+       13. PRACTICE YOUR SPEAKING
+       =========================================================== */
+    .speaking { background: linear-gradient(135deg, var(--verde) 0%, var(--azul) 100%); color: #fff; }
+    .speaking h2 { color: #fff; }
+    .speak-card {
+      background: rgba(255,255,255,0.12); border: 1.5px solid rgba(255,255,255,0.35);
+      border-radius: var(--radio); padding: 22px; margin-bottom: 16px;
+    }
+    .speak-card h3 { color: #fff; }
+    .speak-card .reto { font-weight: 800; margin-bottom: 8px; }
+    .speak-card .modelo { display: none; background: rgba(255,255,255,0.18); border-radius: 10px; padding: 10px; margin-top: 8px; }
+    .speak-card button {
+      background: var(--amarillo-fuerte); color: var(--texto); border: none; font-weight: 800;
+      padding: 8px 16px; border-radius: 10px; cursor: pointer; font-family: var(--body); margin-right: 6px;
+    }
+    .speak-card button:hover { background: #fff; }
+
+    /* ===========================================================
+       14. PIE DE PÁGINA
+       =========================================================== */
+    footer { background: #0F172A; color: #CBD5E1; text-align: center; padding: 30px 20px; }
+    footer strong { color: #fff; }
+
+    /* ===========================================================
+       15. RESPONSIVE
+       =========================================================== */
+    @media (max-width: 600px) {
+      .match-wrap { grid-template-columns: 1fr; }
+      .nav-logo { width: 100%; text-align: center; }
+      .seccion { padding: 40px 0; }
+    }
+    /* Respeta a quien prefiere menos animación */
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===================== NAVEGACIÓN ===================== -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <span class="nav-logo">🌍 Ask the World!</span>
+      <ul class="nav-links">
+        <li><a href="#intro">Inicio</a></li>
+        <li><a href="#wh">Wh- Words</a></li>
+        <li><a href="#estructura">Estructura</a></li>
+        <li><a href="#prep">in / on / at</a></li>
+        <li><a href="#vocab">Vocabulario</a></li>
+        <li><a href="#practica">Ejercicios</a></li>
+        <li><a href="#recursos">Recursos</a></li>
+        <li><a href="#speaking">Speaking</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO ===================== -->
+  <header class="hero">
+    <h1>Ask the World! 🌍</h1>
+    <p class="lema">Aprende a hacer preguntas abiertas en inglés con las <strong>Wh- Question Words</strong> y las preposiciones de tiempo <strong>in · on · at</strong>.</p>
+    <div class="palabras">
+      <span>What</span><span>Where</span><span>When</span><span>Who</span>
+      <span>Why</span><span>How</span><span>Which</span><span>Whose</span>
+    </div>
+    <a class="btn-empezar" href="#intro">¡Empezar ahora! 🚀</a>
+  </header>
+
+  <!-- ===================== INTRODUCCIÓN ===================== -->
+  <section class="seccion" id="intro">
+    <div class="contenedor">
+      <div class="intro-card">
+        <h2>¿Por qué aprender a preguntar? 🤔</h2>
+        <p>Hacer preguntas es la forma más natural de comunicarte. Cuando viajas, conoces a alguien o pides información en la calle, necesitas <strong>preguntar</strong>: ¿dónde está la biblioteca?, ¿a qué hora abre el banco?, ¿quién trabaja en el hospital?</p>
+        <p>En inglés, casi todas las preguntas abiertas empiezan con una <strong>Wh- word</strong>. En esta página vas a entender qué significa cada una, cómo formar la pregunta y cómo combinarlas con el tiempo (días, meses, horas). Al final podrás <strong>practicar hablando</strong>. ¡Tú puedes! 💪</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WH- WORDS ===================== -->
+  <section class="seccion" id="wh" style="background:var(--blanco);">
+    <div class="contenedor">
+      <h2>Las Wh- Question Words 🔑</h2>
+      <p class="subtitulo">Toca cada tarjeta para descubrir su significado, uso y un ejemplo. (Las preguntas con Wh- piden <em>información</em>, no se responden con <em>yes/no</em>.)</p>
+      <div class="grid-wh" id="grid-wh"><!-- Las tarjetas se generan con JavaScript --></div>
+    </div>
+  </section>
+
+  <!-- ===================== ESTRUCTURA ===================== -->
+  <section class="seccion" id="estructura">
+    <div class="contenedor">
+      <h2>¿Cómo se forma la pregunta? 🧩</h2>
+      <p class="subtitulo">Sigue siempre este orden. Cada bloque tiene su color para que lo recuerdes fácilmente.</p>
+      <div class="estructura">
+        <div class="bloques">
+          <div class="bloque b1">Wh-word<small>palabra Wh-</small></div>
+          <span class="flecha">+</span>
+          <div class="bloque b2">Auxiliary<small>auxiliar (do/does/is...)</small></div>
+          <span class="flecha">+</span>
+          <div class="bloque b3">Subject<small>sujeto</small></div>
+          <span class="flecha">+</span>
+          <div class="bloque b4">Main verb<small>verbo principal</small></div>
+          <span class="flecha">+</span>
+          <div class="bloque b5">Complement?<small>complemento</small></div>
+        </div>
+        <div class="ejemplo-estructura">
+          <span style="color:var(--azul)">Where</span>
+          <span style="color:var(--verde)">do</span>
+          <span style="color:var(--naranja)">you</span>
+          <span style="color:var(--morado)">study</span>?
+          <div style="font-family:var(--body); font-size:.95rem; color:var(--texto-suave); margin-top:6px;">¿Dónde estudias?</div>
+        </div>
+        <p style="text-align:center; margin-top:16px; color:var(--texto-suave);">💡 Con <strong>I / you / we / they</strong> el auxiliar es <strong>do</strong>; con <strong>he / she / it</strong> es <strong>does</strong>. Con el verbo <em>to be</em> usamos <strong>is / are / am</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PREPOSICIONES DE TIEMPO ===================== -->
+  <section class="seccion" id="prep" style="background:var(--blanco);">
+    <div class="contenedor">
+      <h2>Preposiciones de tiempo: in · on · at ⏰</h2>
+      <p class="subtitulo">Usamos estas tres palabras para decir <strong>cuándo</strong> ocurre algo. Cada una tiene su propio color en toda la página.</p>
+      <div class="grid-prep">
+        <div class="prep-card prep-in">
+          <h3>in 🔵</h3>
+          <p>Para periodos largos:</p>
+          <ul>
+            <li><span class="tag">meses</span> in May / in December</li>
+            <li><span class="tag">años</span> in 2025 / in 2010</li>
+            <li><span class="tag">partes del día</span> in the morning, in the afternoon, in the evening</li>
+          </ul>
+        </div>
+        <div class="prep-card prep-on">
+          <h3>on 🟢</h3>
+          <p>Para días y fechas:</p>
+          <ul>
+            <li><span class="tag">días</span> on Monday / on Friday</li>
+            <li><span class="tag">fechas</span> on June 10th</li>
+            <li><span class="tag">días especiales</span> on my birthday</li>
+          </ul>
+        </div>
+        <div class="prep-card prep-at">
+          <h3>at 🟠</h3>
+          <p>Para horas y momentos específicos:</p>
+          <ul>
+            <li><span class="tag">horas</span> at 7 o'clock / at 3:30</li>
+            <li><span class="tag">momentos</span> at noon, at midnight</li>
+            <li><span class="tag">noche</span> at night</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Conexión con WHEN -->
+      <div class="conexion-when">
+        <h3>🔗 La conexión con "When"</h3>
+        <p>Cuando preguntas con <strong>When</strong> (¿cuándo?), la respuesta casi siempre lleva <strong>in</strong>, <strong>on</strong> o <strong>at</strong>:</p>
+        <div class="par">
+          <span>When is your birthday? → <span style="color:var(--verde)">on</span> July 5th</span>
+          <span>When do classes start? → <span style="color:var(--azul)">in</span> August</span>
+          <span>When does the movie begin? → <span style="color:var(--naranja)">at</span> 8 o'clock</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== VOCABULARIO ===================== -->
+  <section class="seccion" id="vocab">
+    <div class="contenedor">
+      <h2>Vocabulario visual 🗂️</h2>
+      <p class="subtitulo">Pulsa el botón 🔊 para escuchar la pronunciación de cada lugar.</p>
+
+      <!-- Lugares de la comunidad -->
+      <div class="vocab-grupo">
+        <h3>📍 Places in the community — Lugares de la comunidad</h3>
+        <div class="chips" id="chips-lugares"><!-- Generado con JavaScript --></div>
+      </div>
+
+      <!-- Días de la semana -->
+      <div class="vocab-grupo">
+        <h3>📅 Days of the week — Días de la semana <span style="color:var(--verde); font-size:.9rem;">(usa "on")</span></h3>
+        <div class="fila-simple">
+          <span>Monday <small>lunes</small></span>
+          <span>Tuesday <small>martes</small></span>
+          <span>Wednesday <small>miércoles</small></span>
+          <span>Thursday <small>jueves</small></span>
+          <span>Friday <small>viernes</small></span>
+          <span>Saturday <small>sábado</small></span>
+          <span>Sunday <small>domingo</small></span>
+        </div>
+      </div>
+
+      <!-- Meses del año -->
+      <div class="vocab-grupo">
+        <h3>🗓️ Months of the year — Meses del año <span style="color:var(--azul); font-size:.9rem;">(usa "in")</span></h3>
+        <div class="fila-simple">
+          <span>January <small>enero</small></span>
+          <span>February <small>febrero</small></span>
+          <span>March <small>marzo</small></span>
+          <span>April <small>abril</small></span>
+          <span>May <small>mayo</small></span>
+          <span>June <small>junio</small></span>
+          <span>July <small>julio</small></span>
+          <span>August <small>agosto</small></span>
+          <span>September <small>septiembre</small></span>
+          <span>October <small>octubre</small></span>
+          <span>November <small>noviembre</small></span>
+          <span>December <small>diciembre</small></span>
+        </div>
+      </div>
+
+      <!-- Años -->
+      <div class="vocab-grupo">
+        <h3>🔢 Years — Años <span style="color:var(--azul); font-size:.9rem;">(usa "in")</span></h3>
+        <div class="fila-simple">
+          <span>2024 <small>twenty twenty-four</small></span>
+          <span>2025 <small>twenty twenty-five</small></span>
+          <span>2026 <small>twenty twenty-six</small></span>
+          <span>1999 <small>nineteen ninety-nine</small></span>
+          <span>2008 <small>two thousand and eight</small></span>
+        </div>
+      </div>
+
+      <!-- Horas -->
+      <div class="vocab-grupo">
+        <h3>🕐 Telling the time — Las horas <span style="color:var(--naranja); font-size:.9rem;">(usa "at")</span></h3>
+        <div class="fila-simple">
+          <span>7:00 <small>seven o'clock</small></span>
+          <span>7:15 <small>quarter past seven</small></span>
+          <span>7:30 <small>half past seven</small></span>
+          <span>7:45 <small>quarter to eight</small></span>
+          <span>12:00 <small>noon / midnight</small></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== EJEMPLOS CONTEXTUALIZADOS ===================== -->
+  <section class="seccion" id="ejemplos" style="background:var(--blanco);">
+    <div class="contenedor">
+      <h2>Ejemplos en tu día a día 🏫</h2>
+      <p class="subtitulo">Preguntas reales que puedes usar con tus compañeros y tu comunidad.</p>
+      <div class="ejemplos-grid">
+        <div class="ejemplo-card">
+          <div class="q">Where is the library?</div>
+          <div class="q-es">¿Dónde está la biblioteca?</div>
+          <div class="a">→ It's next to the school.</div>
+        </div>
+        <div class="ejemplo-card" style="border-left-color:var(--naranja);">
+          <div class="q">When do you go to school?</div>
+          <div class="q-es">¿Cuándo vas a la escuela?</div>
+          <div class="a">→ I go to school <strong>on</strong> Mondays.</div>
+        </div>
+        <div class="ejemplo-card" style="border-left-color:var(--morado);">
+          <div class="q">What time do you study English?</div>
+          <div class="q-es">¿A qué hora estudias inglés?</div>
+          <div class="a">→ I study English <strong>at</strong> 9 o'clock.</div>
+        </div>
+        <div class="ejemplo-card" style="border-left-color:var(--azul);">
+          <div class="q">Who works at the hospital?</div>
+          <div class="q-es">¿Quién trabaja en el hospital?</div>
+          <div class="a">→ Doctors and nurses work there.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== EJERCICIOS INTERACTIVOS ===================== -->
+  <section class="seccion" id="practica">
+    <div class="contenedor">
+      <h2>¡A practicar! ✍️</h2>
+      <p class="subtitulo">Cada ejercicio te da retroalimentación inmediata. No te preocupes por equivocarte: ¡así se aprende!</p>
+
+      <!-- Ejercicio 1: elegir la Wh-word correcta -->
+      <div class="ejercicio" id="ej-eleccion">
+        <h3>1️⃣ Elige la Wh- word correcta</h3>
+        <!-- Los ítems se generan con JavaScript -->
+      </div>
+
+      <!-- Ejercicio 2: completar con in/on/at -->
+      <div class="ejercicio" id="ej-prep">
+        <h3>2️⃣ Completa con in / on / at</h3>
+        <!-- Los ítems se generan con JavaScript -->
+      </div>
+
+      <!-- Ejercicio 3: relacionar preguntas con respuestas -->
+      <div class="ejercicio">
+        <h3>3️⃣ Relaciona la pregunta con su respuesta</h3>
+        <p style="color:var(--texto-suave);">Toca una pregunta y luego su respuesta correcta.</p>
+        <div class="match-wrap">
+          <div class="match-col">
+            <h4>Preguntas</h4>
+            <div id="match-preguntas"></div>
+          </div>
+          <div class="match-col">
+            <h4>Respuestas</h4>
+            <div id="match-respuestas"></div>
+          </div>
+        </div>
+        <div class="feedback" id="match-feedback"></div>
+      </div>
+
+      <!-- Ejercicio 4: ordenar palabras -->
+      <div class="ejercicio">
+        <h3>4️⃣ Ordena las palabras para formar la pregunta</h3>
+        <p style="color:var(--texto-suave);" id="orden-pista"></p>
+        <div class="palabras-linea" id="orden-linea"></div>
+        <div class="palabras-banco" id="orden-banco"></div>
+        <button class="btn" id="orden-check">Revisar ✅</button>
+        <button class="btn" id="orden-reset" style="border-color:var(--naranja); color:var(--naranja);">Reiniciar 🔄</button>
+        <button class="btn" id="orden-next" style="border-color:var(--verde); color:var(--verde);">Siguiente ➡️</button>
+        <div class="feedback" id="orden-feedback"></div>
+      </div>
+
+      <!-- Ejercicio 5: completar la pregunta (escribir) -->
+      <div class="ejercicio" id="ej-escribir">
+        <h3>5️⃣ Completa la pregunta (escribe la Wh- word)</h3>
+        <!-- Generado con JavaScript -->
+      </div>
+
+      <!-- Ejercicio 6: QUIZ FINAL -->
+      <div class="ejercicio" id="quiz">
+        <h3>🏆 Quiz final — ¡Demuestra lo que sabes!</h3>
+        <div class="barra-progreso"><div id="quiz-barra"></div></div>
+        <div id="quiz-contenido"></div>
+        <div class="resultado-quiz" id="quiz-resultado"></div>
+        <button class="btn" id="quiz-reiniciar" style="display:none; margin-top:12px;">Volver a intentar 🔄</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== RECURSOS REALES ===================== -->
+  <section class="seccion" id="recursos" style="background:var(--blanco);">
+    <div class="contenedor">
+      <h2>Recursos para seguir aprendiendo 🔗</h2>
+      <p class="subtitulo">Sitios reales y gratuitos (con videos y ejercicios) para reforzar el tema. Pulsa cada sección para abrirla.</p>
+
+      <details class="desplegable" open>
+        <summary>❓ Wh- Question Words</summary>
+        <div class="cuerpo">
+          <a class="recurso" href="https://learnenglishteens.britishcouncil.org/grammar/a1-a2-grammar/question-words" target="_blank" rel="noopener">
+            British Council — Question words
+            <small>Video, explicación y ejercicios para adolescentes (nivel A1-A2).</small>
+          </a>
+          <a class="recurso" href="https://africa.teachingenglish.org.uk/classroom/grammar/asking-questions-wh-words" target="_blank" rel="noopener">
+            TeachingEnglish — Asking questions (wh-words)
+            <small>Guía clara sobre el orden de las preguntas con Wh-.</small>
+          </a>
+        </div>
+      </details>
+
+      <details class="desplegable">
+        <summary>⏰ Preposiciones de tiempo: in / on / at</summary>
+        <div class="cuerpo">
+          <a class="recurso" href="https://learnenglishteens.britishcouncil.org/grammar/a1-a2-grammar/prepositions-time" target="_blank" rel="noopener">
+            British Council Teens — Prepositions of time
+            <small>Video y ejercicios sobre in, on, at, during y for.</small>
+          </a>
+          <a class="recurso" href="https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2-grammar/prepositions-of-time-at-in-on" target="_blank" rel="noopener">
+            British Council — At / in / on (prepositions of time)
+            <small>Explicación detallada con ejemplos y test.</small>
+          </a>
+          <a class="recurso" href="https://test-english.com/grammar-points/a1/at-in-on-prepositions-time/" target="_blank" rel="noopener">
+            Test-English — At, in, on (A1)
+            <small>Lección y ejercicios automáticos con corrección inmediata.</small>
+          </a>
+          <a class="recurso" href="https://www.perfect-english-grammar.com/time-prepositions-exercise-1.html" target="_blank" rel="noopener">
+            Perfect English Grammar — Time prepositions exercise
+            <small>Ejercicio interactivo gratuito.</small>
+          </a>
+        </div>
+      </details>
+
+      <details class="desplegable">
+        <summary>📚 Vocabulario y práctica extra</summary>
+        <div class="cuerpo">
+          <a class="recurso" href="https://lingua.com/english/grammar/prepositions-of-time/" target="_blank" rel="noopener">
+            Lingua.com — Prepositions of time
+            <small>Ejercicio en línea con explicación de at / on / in.</small>
+          </a>
+          <a class="recurso" href="https://learnenglishteens.britishcouncil.org/grammar/a1-a2-grammar" target="_blank" rel="noopener">
+            British Council Teens — Gramática A1-A2
+            <small>Más "Grammar Snack" en video para tu nivel.</small>
+          </a>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===================== PRACTICE YOUR SPEAKING ===================== -->
+  <section class="seccion speaking" id="speaking">
+    <div class="contenedor">
+      <h2>🎤 Practice your speaking</h2>
+      <p class="subtitulo" style="color:#E0F2FE;">Habla en voz alta. Lee primero el reto, intenta responder solo y luego revisa el modelo. Usa 🔊 para escuchar.</p>
+
+      <div class="speak-card">
+        <h3>🗺️ Reto 1: Tu comunidad</h3>
+        <div class="reto">Pregunta y responde sobre 3 lugares de tu comunidad usando <em>Where</em>.</div>
+        <p style="opacity:.9;">Ejemplo: <em>Where is the supermarket? — It's near the park.</em></p>
+        <button onclick="mostrarModelo('m1')">Ver modelo 👀</button>
+        <button onclick="hablar('Where is the hospital? It is on Main Street. Where is the library? It is next to the school. Where is the bank? It is in the center of the town.')">🔊 Escuchar</button>
+        <div class="modelo" id="m1">
+          A: Where is the hospital? — B: It's on Main Street.<br>
+          A: Where is the library? — B: It's next to the school.<br>
+          A: Where is the bank? — B: It's in the center of the town.
+        </div>
+      </div>
+
+      <div class="speak-card">
+        <h3>📅 Reto 2: Tu rutina y el tiempo</h3>
+        <div class="reto">Responde estas preguntas usando <em>in / on / at</em>.</div>
+        <p style="opacity:.9;">When do you study? · What time do you wake up? · When is your birthday?</p>
+        <button onclick="mostrarModelo('m2')">Ver modelo 👀</button>
+        <button onclick="hablar('I study in the afternoon. I wake up at six thirty. My birthday is on March tenth.')">🔊 Escuchar</button>
+        <div class="modelo" id="m2">
+          I study <strong>in</strong> the afternoon.<br>
+          I wake up <strong>at</strong> 6:30.<br>
+          My birthday is <strong>on</strong> March 10th.
+        </div>
+      </div>
+
+      <div class="speak-card">
+        <h3>👥 Reto 3: Entrevista a un compañero</h3>
+        <div class="reto">Hazle 4 preguntas a un compañero usando distintas Wh- words.</div>
+        <p style="opacity:.9;">What's your name? · Where do you live? · When do you play sports? · Who is your best friend?</p>
+        <button onclick="mostrarModelo('m3')">Ver modelo 👀</button>
+        <button onclick="hablar('What is your name? Where do you live? When do you play sports? Who is your best friend?')">🔊 Escuchar</button>
+        <div class="modelo" id="m3">
+          1. What's your name? &nbsp; 2. Where do you live?<br>
+          3. When do you play sports? &nbsp; 4. Who is your best friend?
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PIE ===================== -->
+  <footer>
+    <p><strong>Ask the World! 🌍</strong> — Wh- Question Words & Prepositions of Time</p>
+    <p style="font-size:.85rem;">Recurso educativo para primer semestre de bachillerato · Inglés básico (A1)</p>
+  </footer>
+
+  <!-- ===========================================================
+       SCRIPT — Toda la interactividad (sin librerías externas)
+       =========================================================== -->
+  <script>
+  /* ---------- Utilidad: mezclar un arreglo ---------- */
+  function mezclar(a) { return a.map(v => [Math.random(), v]).sort((x,y)=>x[0]-y[0]).map(p=>p[1]); }
+
+  /* =========================================================
+     1) TARJETAS WH- (flip)
+     ========================================================= */
+  const whWords = [
+    { w:'What',  es:'¿Qué?',     uso:'Pregunta por cosas o información.', clase:'c-what',  ej:[['What is your name?','¿Cómo te llamas?']] },
+    { w:'Where', es:'¿Dónde?',   uso:'Pregunta por lugares.',            clase:'c-where', ej:[['Where do you live?','¿Dónde vives?']] },
+    { w:'When',  es:'¿Cuándo?',  uso:'Pregunta por el tiempo (día/hora).',clase:'c-when',  ej:[['When is the test?','¿Cuándo es el examen?']] },
+    { w:'Who',   es:'¿Quién?',   uso:'Pregunta por personas.',           clase:'c-who',   ej:[['Who is your teacher?','¿Quién es tu maestro?']] },
+    { w:'Why',   es:'¿Por qué?', uso:'Pregunta por la razón o el motivo.',clase:'c-why',   ej:[['Why do you study English?','¿Por qué estudias inglés?']] },
+    { w:'How',   es:'¿Cómo?',    uso:'Pregunta por el modo o la manera.', clase:'c-how',   ej:[['How are you?','¿Cómo estás?']] },
+    { w:'Which', es:'¿Cuál?',    uso:'Pregunta para elegir entre opciones.',clase:'c-which', ej:[['Which book is yours?','¿Cuál libro es tuyo?']] },
+    { w:'Whose', es:'¿De quién?',uso:'Pregunta por posesión.',           clase:'c-whose', ej:[['Whose bag is this?','¿De quién es esta mochila?']] }
+  ];
+  const gridWh = document.getElementById('grid-wh');
+  whWords.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'flip';
+    card.innerHTML = `
+      <div class="flip-inner">
+        <div class="flip-front ${item.clase}">
+          <span class="palabra-wh">${item.w}</span>
+          <span class="traduccion">${item.es}</span>
+          <span class="pista">Toca para ver más 👆</span>
+        </div>
+        <div class="flip-back">
+          <strong>${item.w} — ${item.es}</strong>
+          <span class="uso">${item.uso}</span>
+          ${item.ej.map(e=>`<div class="ejemplo">${e[0]}<em>${e[1]}</em></div>`).join('')}
+        </div>
+      </div>`;
+    card.addEventListener('click', () => card.classList.toggle('activa'));
+    gridWh.appendChild(card);
+  });
+
+  /* =========================================================
+     2) VOCABULARIO — lugares de la comunidad
+     ========================================================= */
+  const lugares = [
+    {en:'School',      es:'escuela',       emoji:'🏫'},
+    {en:'Park',        es:'parque',        emoji:'🌳'},
+    {en:'Hospital',    es:'hospital',      emoji:'🏥'},
+    {en:'Supermarket', es:'supermercado',  emoji:'🛒'},
+    {en:'Library',     es:'biblioteca',    emoji:'📚'},
+    {en:'Restaurant',  es:'restaurante',   emoji:'🍽️'},
+    {en:'Bus station', es:'estación de autobuses', emoji:'🚌'},
+    {en:'Bank',        es:'banco',         emoji:'🏦'},
+    {en:'Cinema',      es:'cine',          emoji:'🎬'},
+    {en:'Pharmacy',    es:'farmacia',      emoji:'💊'},
+    {en:'Post office', es:'oficina de correos', emoji:'📮'},
+    {en:'Church',      es:'iglesia',       emoji:'⛪'}
+  ];
+  const chipsLug = document.getElementById('chips-lugares');
+  lugares.forEach(l => {
+    const c = document.createElement('div');
+    c.className = 'chip';
+    c.innerHTML = `<span class="emoji">${l.emoji}</span>
+                   <span class="en">${l.en}</span>
+                   <span class="es">${l.es}</span>
+                   <button class="listen" aria-label="Escuchar ${l.en}">🔊 listen</button>`;
+    c.querySelector('.listen').addEventListener('click', () => hablar(l.en));
+    chipsLug.appendChild(c);
+  });
+
+  /* Text-to-Speech con la API del navegador (sin dependencias) */
+  function hablar(texto) {
+    if (!('speechSynthesis' in window)) { alert('Tu navegador no admite audio de voz.'); return; }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(texto);
+    u.lang = 'en-US'; u.rate = 0.9;
+    speechSynthesis.speak(u);
+  }
+
+  /* =========================================================
+     EJERCICIO 1 — Elegir la Wh- word correcta
+     ========================================================= */
+  const elecciones = [
+    { q:'____ is your name?',        op:['What','Where','When'], r:'What' },
+    { q:'____ do you live?',         op:['Who','Where','Why'],   r:'Where' },
+    { q:'____ is your birthday?',    op:['When','How','Which'],  r:'When' },
+    { q:'____ works at the hospital?',op:['Why','Whose','Who'],  r:'Who' },
+    { q:'____ do you study English? (la razón)', op:['Why','Where','What'], r:'Why' }
+  ];
+  const cont1 = document.getElementById('ej-eleccion');
+  elecciones.forEach((it, idx) => {
+    const div = document.createElement('div');
+    div.innerHTML = `<div class="item-q">${idx+1}. ${it.q}</div><div class="opciones"></div><div class="feedback"></div>`;
+    const ops = div.querySelector('.opciones');
+    const fb = div.querySelector('.feedback');
+    mezclar(it.op).forEach(op => {
+      const b = document.createElement('button');
+      b.className = 'op-btn'; b.textContent = op;
+      b.addEventListener('click', () => {
+        if (b.disabled) return;
+        const todos = ops.querySelectorAll('.op-btn');
+        if (op === it.r) {
+          b.classList.add('correcta'); fb.textContent = '✅ ¡Correcto!'; fb.className = 'feedback ok';
+          todos.forEach(x => x.disabled = true);
+        } else {
+          b.classList.add('incorrecta'); fb.textContent = '❌ Intenta de nuevo.'; fb.className = 'feedback no';
+          b.disabled = true;
+        }
+      });
+      ops.appendChild(b);
+    });
+    cont1.appendChild(div);
+  });
+
+  /* =========================================================
+     EJERCICIO 2 — Completar con in / on / at
+     ========================================================= */
+  const preps = [
+    { q:'I have English class ____ Monday.', r:'on' },
+    { q:'My birthday is ____ December.',      r:'in' },
+    { q:'The movie starts ____ 8 o\'clock.',  r:'at' },
+    { q:'We were born ____ 2009.',            r:'in' },
+    { q:'School begins ____ the morning.',    r:'in' },
+    { q:'The party is ____ Saturday.',        r:'on' }
+  ];
+  const cont2 = document.getElementById('ej-prep');
+  preps.forEach((it, idx) => {
+    const div = document.createElement('div');
+    div.innerHTML = `<div class="item-q">${idx+1}. ${it.q}</div><div class="opciones"></div><div class="feedback"></div>`;
+    const ops = div.querySelector('.opciones');
+    const fb = div.querySelector('.feedback');
+    ['in','on','at'].forEach(op => {
+      const b = document.createElement('button');
+      b.className = 'op-btn'; b.textContent = op;
+      b.addEventListener('click', () => {
+        if (b.disabled) return;
+        if (op === it.r) {
+          b.classList.add('correcta'); fb.textContent = '✅ ¡Muy bien!'; fb.className = 'feedback ok';
+          ops.querySelectorAll('.op-btn').forEach(x => x.disabled = true);
+        } else {
+          b.classList.add('incorrecta'); fb.textContent = '❌ Esa no es. Piensa en la regla.'; fb.className = 'feedback no';
+          b.disabled = true;
+        }
+      });
+      ops.appendChild(b);
+    });
+    cont2.appendChild(div);
+  });
+
+  /* =========================================================
+     EJERCICIO 3 — Relacionar preguntas con respuestas
+     ========================================================= */
+  const pares = [
+    { id:'p1', q:'Where do you study?',        a:'At school.' },
+    { id:'p2', q:'When is the class?',          a:'On Friday.' },
+    { id:'p3', q:'Who is your teacher?',        a:'Mr. Lopez.' },
+    { id:'p4', q:'What time is it?',            a:'It\'s 3 o\'clock.' }
+  ];
+  let selPregunta = null, resueltos = 0;
+  const colP = document.getElementById('match-preguntas');
+  const colR = document.getElementById('match-respuestas');
+  const fbMatch = document.getElementById('match-feedback');
+
+  pares.forEach(p => {
+    const d = document.createElement('div');
+    d.className = 'match-item'; d.dataset.id = p.id; d.textContent = p.q;
+    d.addEventListener('click', () => {
+      if (d.classList.contains('done')) return;
+      colP.querySelectorAll('.match-item').forEach(x => x.classList.remove('sel'));
+      d.classList.add('sel'); selPregunta = p.id;
+    });
+    colP.appendChild(d);
+  });
+  mezclar(pares).forEach(p => {
+    const d = document.createElement('div');
+    d.className = 'match-item'; d.dataset.id = p.id; d.textContent = p.a;
+    d.addEventListener('click', () => {
+      if (d.classList.contains('done') || !selPregunta) return;
+      if (d.dataset.id === selPregunta) {
+        const preg = colP.querySelector(`[data-id="${selPregunta}"]`);
+        preg.classList.add('done'); preg.classList.remove('sel');
+        d.classList.add('done'); resueltos++;
+        fbMatch.textContent = '✅ ¡Buen par!'; fbMatch.className = 'feedback ok';
+        if (resueltos === pares.length) fbMatch.textContent = '🎉 ¡Completaste todas las parejas!';
+      } else {
+        fbMatch.textContent = '❌ Ese par no coincide. Inténtalo otra vez.'; fbMatch.className = 'feedback no';
+      }
+      selPregunta = null;
+      colP.querySelectorAll('.match-item').forEach(x => x.classList.remove('sel'));
+    });
+    colR.appendChild(d);
+  });
+
+  /* =========================================================
+     EJERCICIO 4 — Ordenar palabras
+     ========================================================= */
+  const oraciones = [
+    { pista:'Pista: pregunta por un lugar.', palabras:['Where','do','you','live','?'] },
+    { pista:'Pista: pregunta por la hora.',  palabras:['What','time','is','it','?'] },
+    { pista:'Pista: pregunta por el tiempo.',palabras:['When','does','school','start','?'] },
+    { pista:'Pista: pregunta por una persona.',palabras:['Who','is','your','friend','?'] }
+  ];
+  let idxOrden = 0;
+  const linea = document.getElementById('orden-linea');
+  const banco = document.getElementById('orden-banco');
+  const pistaOrden = document.getElementById('orden-pista');
+  const fbOrden = document.getElementById('orden-feedback');
+
+  function cargarOrden() {
+    linea.innerHTML = ''; banco.innerHTML = ''; fbOrden.textContent = '';
+    const o = oraciones[idxOrden];
+    pistaOrden.textContent = o.pista;
+    mezclar(o.palabras).forEach(pal => {
+      const t = document.createElement('span');
+      t.className = 'palabra-token'; t.textContent = pal;
+      t.addEventListener('click', () => {
+        // mueve la palabra entre el banco y la línea
+        if (t.parentElement === banco) linea.appendChild(t);
+        else banco.appendChild(t);
+      });
+      banco.appendChild(t);
+    });
+  }
+  function leerLinea() {
+    return Array.from(linea.querySelectorAll('.palabra-token')).map(t => t.textContent).join(' ');
+  }
+  document.getElementById('orden-check').addEventListener('click', () => {
+    const correcta = oraciones[idxOrden].palabras.join(' ');
+    if (leerLinea() === correcta) {
+      fbOrden.textContent = '✅ ¡Perfecto! ' + correcta; fbOrden.className = 'feedback ok';
+    } else {
+      fbOrden.textContent = '❌ Casi. Revisa el orden: Wh- + auxiliar + sujeto + verbo.'; fbOrden.className = 'feedback no';
+    }
+  });
+  document.getElementById('orden-reset').addEventListener('click', cargarOrden);
+  document.getElementById('orden-next').addEventListener('click', () => {
+    idxOrden = (idxOrden + 1) % oraciones.length; cargarOrden();
+  });
+  cargarOrden();
+
+  /* =========================================================
+     EJERCICIO 5 — Completar escribiendo la Wh- word
+     ========================================================= */
+  const escribir = [
+    { q:'____ is the library? (lugar)',     r:'where' },
+    { q:'____ do you go to school? (tiempo)',r:'when' },
+    { q:'____ is your favorite color? (cosa)',r:'what' },
+    { q:'____ are you sad? (razón)',         r:'why' }
+  ];
+  const cont5 = document.getElementById('ej-escribir');
+  escribir.forEach((it, idx) => {
+    const div = document.createElement('div');
+    div.innerHTML = `<div class="item-q">${idx+1}. ${it.q}</div>
+      <input class="input-resp" type="text" placeholder="Escribe aquí..." />
+      <button class="btn">Revisar</button>
+      <div class="feedback"></div>`;
+    const input = div.querySelector('input');
+    const btn = div.querySelector('button');
+    const fb = div.querySelector('.feedback');
+    function revisar() {
+      const val = input.value.trim().toLowerCase().replace('?','');
+      if (val === it.r) { fb.textContent = '✅ ¡Correcto!'; fb.className = 'feedback ok'; }
+      else if (val === '') { fb.textContent = '✏️ Escribe una respuesta primero.'; fb.className = 'feedback no'; }
+      else { fb.textContent = '❌ No es esa. Pista: ' + it.r.charAt(0).toUpperCase() + '...'; fb.className = 'feedback no'; }
+    }
+    btn.addEventListener('click', revisar);
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') revisar(); });
+    cont5.appendChild(div);
+  });
+
+  /* =========================================================
+     EJERCICIO 6 — QUIZ FINAL con retroalimentación
+     ========================================================= */
+  const quizPreguntas = [
+    { q:'Choose the correct question word: "____ is your best friend?"', op:['Who','Where','When'], r:'Who' },
+    { q:'Complete: "My class is ____ Monday."', op:['in','on','at'], r:'on' },
+    { q:'Complete: "The film starts ____ 7 o\'clock."', op:['in','on','at'], r:'at' },
+    { q:'Which question asks about a place?', op:['Why do you cry?','Where is the bank?','When is lunch?'], r:'Where is the bank?' },
+    { q:'Complete: "I was born ____ 2010."', op:['in','on','at'], r:'in' },
+    { q:'Choose the correct order:', op:['Where you do live?','Where do you live?','Do where you live?'], r:'Where do you live?' }
+  ];
+  let quizIdx = 0, quizScore = 0;
+  const quizCont = document.getElementById('quiz-contenido');
+  const quizBarra = document.getElementById('quiz-barra');
+  const quizRes = document.getElementById('quiz-resultado');
+  const btnReiniciar = document.getElementById('quiz-reiniciar');
+
+  function mostrarPreguntaQuiz() {
+    const it = quizPreguntas[quizIdx];
+    quizBarra.style.width = ((quizIdx) / quizPreguntas.length * 100) + '%';
+    quizCont.innerHTML = `<div class="quiz-q"><div class="item-q">Pregunta ${quizIdx+1} de ${quizPreguntas.length}</div><p style="font-weight:700;">${it.q}</p><div class="opciones"></div><div class="feedback"></div></div>`;
+    const ops = quizCont.querySelector('.opciones');
+    const fb = quizCont.querySelector('.feedback');
+    it.op.forEach(op => {
+      const b = document.createElement('button');
+      b.className = 'op-btn'; b.textContent = op;
+      b.addEventListener('click', () => {
+        ops.querySelectorAll('.op-btn').forEach(x => x.disabled = true);
+        if (op === it.r) { b.classList.add('correcta'); fb.textContent = '✅ ¡Correcto!'; fb.className='feedback ok'; quizScore++; }
+        else {
+          b.classList.add('incorrecta'); fb.textContent = '❌ La respuesta correcta es: ' + it.r; fb.className='feedback no';
+          ops.querySelectorAll('.op-btn').forEach(x => { if (x.textContent === it.r) x.classList.add('correcta'); });
+        }
+        setTimeout(() => { quizIdx++; (quizIdx < quizPreguntas.length) ? mostrarPreguntaQuiz() : terminarQuiz(); }, 1100);
+      });
+      ops.appendChild(b);
+    });
+  }
+  function terminarQuiz() {
+    quizBarra.style.width = '100%';
+    quizCont.innerHTML = '';
+    quizRes.style.display = 'block';
+    let msg;
+    const pct = quizScore / quizPreguntas.length;
+    if (pct === 1)      msg = `🏆 ¡Perfecto! ${quizScore}/${quizPreguntas.length}. ¡Eres un crack de las Wh- questions!`;
+    else if (pct >= 0.6) msg = `🎉 ¡Muy bien! ${quizScore}/${quizPreguntas.length}. Vas por buen camino.`;
+    else                msg = `💪 ${quizScore}/${quizPreguntas.length}. Repasa las tarjetas y vuelve a intentarlo.`;
+    quizRes.textContent = msg;
+    btnReiniciar.style.display = 'inline-block';
+  }
+  btnReiniciar.addEventListener('click', () => {
+    quizIdx = 0; quizScore = 0; quizRes.style.display = 'none'; btnReiniciar.style.display = 'none'; mostrarPreguntaQuiz();
+  });
+  mostrarPreguntaQuiz();
+
+  /* =========================================================
+     SPEAKING — mostrar/ocultar modelos
+     ========================================================= */
+  function mostrarModelo(id) {
+    const el = document.getElementById(id);
+    el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+  }
+  </script>
+</body>
+</html>
